@@ -55,7 +55,7 @@ export function Apparition({ progress, range, epingle, delai = 0, className, chi
 export function TitreSection({ numero, label, titre, children, className = "" }) {
   return (
     <div className={className}>
-      <p className="font-mono text-sm text-primary">
+      <p className="font-mono text-sm text-marque">
         {numero} / {label}
       </p>
       <h2 className="mt-3 font-mono text-3xl md:text-5xl font-semibold tracking-tight text-balance">

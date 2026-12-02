@@ -80,7 +80,7 @@ function AProposDeMoi() {
                 delai={i * 0.1}
                 className="flex items-center gap-4 rounded-xl border border-border bg-card p-5"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-marque">
                   <Icone size={22} aria-hidden="true" />
                 </span>
                 <div>
@@ -97,7 +97,7 @@ function AProposDeMoi() {
               delai={0.3}
               className="rounded-xl border border-primary/40 bg-primary/5 p-6"
             >
-              <p className="font-mono text-sm text-primary">Ce que je recherche</p>
+              <p className="font-mono text-sm text-marque">Ce que je recherche</p>
               <p className="mt-2 text-lg leading-relaxed">
                 Des opportunités freelance ou un poste où je peux contribuer à un produit à
                 impact, apprendre avec une équipe, et livrer rapidement avec qualité.

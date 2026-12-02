@@ -59,9 +59,9 @@ export default function ContactPage() {
           style={{ scale: echelle, opacity: opacite }}
           className="origin-left"
         >
-          <p className="font-mono text-sm text-primary">05 / Contact</p>
+          <p className="font-mono text-sm text-marque">05 / Contact</p>
           <h2 className="mt-3 font-mono text-4xl font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl">
-            Une idée, un projet, une <span className="text-primary">opportunité</span> ?
+            Une idée, un projet, une <span className="text-marque">opportunité</span> ?
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
             Envoyez-moi un message, je vous réponds rapidement.
@@ -83,12 +83,12 @@ export default function ContactPage() {
                   {...(externe && { target: "_blank", rel: "noopener noreferrer" })}
                   className="group flex items-center gap-4 rounded-xl border border-border bg-card p-5 transition-colors duration-200 hover:border-primary/60"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-marque">
                     <Icone size={20} aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
                     <span className="block text-sm text-muted-foreground">{label}</span>
-                    <span className="block break-all font-medium transition-colors group-hover:text-primary">
+                    <span className="block break-all font-medium transition-colors group-hover:text-marque">
                       {valeur}
                     </span>
                   </span>
@@ -152,7 +152,7 @@ export default function ContactPage() {
             </button>
 
             <p role="status" aria-live="polite" className="min-h-6 text-sm">
-              {statut === "succes" && <span className="text-primary">Message envoyé avec succès. Merci !</span>}
+              {statut === "succes" && <span className="text-marque">Message envoyé avec succès. Merci !</span>}
               {statut === "erreur" && (
                 <span className="text-destructive">
                   Impossible d&apos;envoyer le message pour le moment. Réessayez ou écrivez-moi par courriel.

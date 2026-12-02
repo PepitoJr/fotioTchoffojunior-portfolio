@@ -4,6 +4,7 @@ import { ArrowDown, Download } from "lucide-react";
 import { useRef } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Image from "@/app/composants/ImageChargement";
+import { VAGUE, VAGUE_VIEWBOX } from "@/lib/logoTrace";
 
 const mots = ["Développeur", "Web", "&", "Mobile"];
 const ease = [0.22, 1, 0.36, 1];
@@ -55,14 +56,14 @@ function Hero() {
             </motion.p>
 
             <div className="space-y-4">
-              <motion.p {...entree(0.05)} className="font-mono text-base text-primary md:text-lg">
+              <motion.p {...entree(0.05)} className="font-mono text-base text-marque md:text-lg">
                 {"// Salut, je suis Junior Fotio Tchoffo"}
               </motion.p>
               <h1 className="font-mono text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl">
                 {mots.map((mot, i) => (
                   <span key={mot} className="mr-[0.25em] inline-block overflow-hidden pb-1 align-bottom">
                     <motion.span
-                      className={`inline-block ${mot === "&" ? "text-primary" : ""}`}
+                      className={`inline-block ${mot === "&" ? "text-marque" : ""}`}
                       initial={reduce ? false : { y: "110%" }}
                       animate={{ y: 0 }}
                       transition={{ duration: 0.8, delay: 0.15 + i * 0.08, ease }}
@@ -72,29 +73,17 @@ function Hero() {
                   </span>
                 ))}
               </h1>
-              {/* La vague du logo se trace comme une signature */}
-              <svg
+              {/* La vraie vague du logo se dévoile de gauche à droite, comme un coup de pinceau */}
+              <motion.svg
                 aria-hidden="true"
-                viewBox="0 0 240 32"
-                fill="none"
-                className="h-6 w-48 text-primary sm:h-8 sm:w-64"
+                viewBox={VAGUE_VIEWBOX}
+                className="h-8 w-auto sm:h-11"
+                initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
+                animate={{ clipPath: "inset(0 0% 0 0)" }}
+                transition={{ duration: 0.9, delay: 0.55, ease: [0.65, 0, 0.35, 1] }}
               >
-                {[
-                  { d: "M3 24 C 60 13, 140 4, 237 6", largeur: 6, delai: 0.55 },
-                  { d: "M34 29 C 100 21, 170 15, 235 13", largeur: 2, delai: 0.75 },
-                ].map(({ d, largeur, delai }) => (
-                  <motion.path
-                    key={d}
-                    d={d}
-                    stroke="currentColor"
-                    strokeWidth={largeur}
-                    strokeLinecap="round"
-                    initial={reduce ? false : { pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 1 }}
-                    transition={{ duration: 0.9, delay: delai, ease: [0.65, 0, 0.35, 1] }}
-                  />
-                ))}
-              </svg>
+                <path fill="#E87F2C" d={VAGUE} />
+              </motion.svg>
               <motion.p {...entree(0.5)} className="max-w-xl text-lg text-muted-foreground md:text-xl">
                 Je conçois des applications web et mobiles modernes qui ont un sens pour les
                 utilisateurs.
@@ -112,7 +101,7 @@ function Hero() {
               </a>
               <a
                 href="#projets"
-                className="inline-flex h-12 items-center rounded-lg border border-primary/60 px-6 font-medium text-primary transition-colors duration-200 hover:bg-primary/10"
+                className="inline-flex h-12 items-center rounded-lg border border-primary/60 px-6 font-medium text-marque transition-colors duration-200 hover:bg-primary/10"
               >
                 Voir mes projets
               </a>
@@ -139,7 +128,7 @@ function Hero() {
 
           <motion.div
             style={{ y: photoY, scale: photoEchelle, rotate: photoRotation }}
-            className="relative mx-auto w-full max-w-sm lg:max-w-none"
+            className="relative mx-auto w-full max-w-sm lg:max-w-[calc((100svh-10rem)*2/3)]"
           >
             <motion.div
               initial={reduce ? false : { opacity: 0, scale: 0.92 }}
@@ -148,13 +137,14 @@ function Hero() {
               className="relative"
             >
               <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-2xl border border-primary/50" />
+              {/* Format d'origine de la photo (2:3), ancré en haut : la tête n'est jamais coupée */}
               <Image
-                className="aspect-[4/5] w-full rounded-2xl object-cover"
+                className="aspect-[2/3] w-full rounded-2xl object-cover object-top"
                 wrapperClassName="rounded-2xl"
                 src="/imgs/photo-moi/juniorportfolio.jpeg"
                 alt="Portrait de Junior Fotio Tchoffo"
                 width={480}
-                height={600}
+                height={720}
                 priority
               />
             </motion.div>

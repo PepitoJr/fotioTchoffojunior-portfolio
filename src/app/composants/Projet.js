@@ -24,7 +24,7 @@ function Projet({ index, nom, description, image, imageContain, tags = [], slug 
           </span>
         </div>
         <div className="flex flex-1 flex-col gap-3 p-6">
-          <h3 className="font-mono text-lg font-semibold transition-colors group-hover:text-primary">
+          <h3 className="font-mono text-lg font-semibold transition-colors group-hover:text-marque">
             {nom}
           </h3>
           <p className="line-clamp-3 text-muted-foreground">{description}</p>
@@ -38,7 +38,7 @@ function Projet({ index, nom, description, image, imageContain, tags = [], slug 
               </li>
             ))}
           </ul>
-          <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-primary">
+          <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-marque">
             Voir le projet
             <ArrowUpRight
               size={16}

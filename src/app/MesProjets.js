@@ -68,7 +68,7 @@ function MesProjets() {
             </TitreSection>
             <div className="w-48 shrink-0 pb-2" aria-hidden="true">
               <p className="text-right font-mono text-sm">
-                <span className="text-primary">{String(actif + 1).padStart(2, "0")}</span>
+                <span className="text-marque">{String(actif + 1).padStart(2, "0")}</span>
                 <span className="text-muted-foreground"> / {String(projects.length).padStart(2, "0")}</span>
               </p>
               <div className="mt-3 h-0.5 w-full overflow-hidden rounded-full bg-border">

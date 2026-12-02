@@ -2,7 +2,7 @@
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
-import Image from "@/app/composants/ImageChargement";
+import Logo from "@/app/composants/Logo";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 
@@ -29,25 +29,8 @@ function Navbar() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
-            {/* Logo marine en thème clair, variante claire en thème sombre */}
-            <Image
-              src="/imgs/photo-moi/monLogo.png"
-              alt="Logo Pepito Junior"
-              width={44}
-              height={44}
-              wrapperClassName="shrink-0 rounded-lg dark:hidden"
-              className="object-contain"
-            />
-            <Image
-              src="/imgs/photo-moi/monLogoClair.png"
-              alt="Logo Pepito Junior"
-              width={44}
-              height={44}
-              wrapperClassName="hidden shrink-0 rounded-lg dark:block"
-              className="object-contain"
-            />
-            <span className="font-mono text-lg font-semibold">Portfolio</span>
+          <Link href="/" aria-label="Accueil, Pepito Junior" className="flex items-center rounded-md py-2">
+            <Logo className="h-9 w-auto" />
           </Link>
 
           <nav aria-label="Navigation principale" className="hidden items-center gap-8 md:flex">
@@ -55,7 +38,7 @@ function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
+                className="font-mono text-sm text-muted-foreground transition-colors hover:text-marque"
               >
                 {link.label}
               </Link>
@@ -99,7 +82,7 @@ function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-lg px-4 py-3 font-mono text-base transition-colors hover:bg-muted hover:text-primary"
+                    className="rounded-lg px-4 py-3 font-mono text-base transition-colors hover:bg-muted hover:text-marque"
                   >
                     {link.label}
                   </Link>
