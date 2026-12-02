@@ -66,16 +66,34 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 4rem;
+  /* Mobile : pas de flash gris au toucher (chaque contrôle a son propre :active) */
+  -webkit-tap-highlight-color: transparent;
+  /* Pas d'agrandissement automatique du texte en paysage */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
-/* Quadrillage discret, estompé vers les bords */
-.fond-grille {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 100%);
+/* Le clic part tout de suite (pas d'attente du double-tap) */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
 }
+
+/* Un appui long sur un bouton ne sélectionne pas son libellé */
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 16 px minimum : iOS ne zoome pas sur le champ au focus */
+input,
+textarea,
+select {
+  font-size: max(16px, 1em);
+}
+
 
 /* Bords fondus des bandeaux de compétences */
 .bandeau-masque {

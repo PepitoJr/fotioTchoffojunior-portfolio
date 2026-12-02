@@ -202,7 +202,7 @@ export default function AppQuizzPage() {
               </h2>
 
               <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-all">
+                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-[border-color,box-shadow]">
                   <FaReact className="text-5xl text-sky-500" />
                   <div className="text-center">
                     <div className="font-semibold text-gray-900 dark:text-white">React</div>
@@ -210,7 +210,7 @@ export default function AppQuizzPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-all">
+                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-[border-color,box-shadow]">
                   <FaNodeJs className="text-5xl text-green-600" />
                   <div className="text-center">
                     <div className="font-semibold text-gray-900 dark:text-white">Node.js</div>
@@ -218,7 +218,7 @@ export default function AppQuizzPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-all">
+                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-[border-color,box-shadow]">
                   <SiTailwindcss className="text-5xl text-sky-500" />
                   <div className="text-center">
                     <div className="font-semibold text-gray-900 dark:text-white">Tailwind CSS</div>
@@ -226,7 +226,7 @@ export default function AppQuizzPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-all">
+                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-[border-color,box-shadow]">
                   <SiShadcnui className="text-5xl text-gray-900 dark:text-white" />
                   <div className="text-center">
                     <div className="font-semibold text-gray-900 dark:text-white">ShadCn UI</div>
@@ -234,7 +234,7 @@ export default function AppQuizzPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-all">
+                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-[border-color,box-shadow]">
                   <FaGithub className="text-5xl text-gray-900 dark:text-white" />
                   <div className="text-center">
                     <div className="font-semibold text-gray-900 dark:text-white">Git/GitHub</div>

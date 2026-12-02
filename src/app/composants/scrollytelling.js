@@ -1,6 +1,8 @@
 "use client";
 import { motion, useReducedMotion, useTransform } from "framer-motion";
-import { useCallback, useSyncExternalStore } from "react";
+// Règle du récit : seuls deux moments bougent avec le scroll (Histoire épinglée, Projets horizontaux)
+// plus les bandeaux décoratifs des compétences ; aucune carte n'apparaît en fondu.
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
 // Vrai si la requête média correspond (faux côté serveur)
 export function useMediaQuery(query) {
@@ -26,44 +28,49 @@ export function useScrollytelling() {
   return grand && !reduce;
 }
 
-// Apparition : liée à la progression du scroll en mode épinglé, sinon à l'entrée dans l'écran
-export function Apparition({ progress, range, epingle, delai = 0, className, children }) {
-  const reduce = useReducedMotion();
-  const opacity = useTransform(progress, range, [0, 1]);
-  const y = useTransform(progress, range, [32, 0]);
+// Allumage : en mode épinglé, l'élément passe d'estompé à net selon la progression du scroll.
+// Il reste toujours visible (jamais une colonne vide) ; hors mode épinglé il est simplement affiché.
+export function Allumage({ progress, range, epingle, className, children }) {
+  const opacity = useTransform(progress, range, [0.5, 1]);
+  const scale = useTransform(progress, range, [0.98, 1]);
 
-  if (epingle) {
-    return (
-      <motion.div style={{ opacity, y }} className={className}>
-        {children}
-      </motion.div>
-    );
-  }
+  if (!epingle) return <div className={className}>{children}</div>;
   return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, delay: delai, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
+    <motion.div style={{ opacity, scale }} className={className}>
       {children}
     </motion.div>
   );
 }
 
-export function TitreSection({ numero, label, titre, children, className = "" }) {
+// Direction éditoriale : grands titres en sans-serif serré, monospace réservé aux petits repères
+export function TitreSection({ label, titre, children, className = "" }) {
   return (
     <div className={className}>
-      <p className="font-mono text-sm text-marque">
-        {numero} / {label}
-      </p>
-      <h2 className="mt-3 font-mono text-3xl md:text-5xl font-semibold tracking-tight text-balance">
+      <p className="font-mono text-sm text-marque">{label}</p>
+      <h2 className="mt-3 text-4xl font-semibold tracking-[-0.03em] text-balance md:text-5xl">
         {titre}
       </h2>
       {children && (
-        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{children}</p>
+        <p className="mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">{children}</p>
       )}
     </div>
   );
+}
+
+// Section visible au centre de l'écran (navbar et repère de chapitres)
+export function useSectionActive(ids) {
+  const [actif, setActif] = useState(null);
+  const cle = ids.join(",");
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      (entrees) => entrees.forEach((e) => e.isIntersecting && setActif(e.target.id)),
+      { rootMargin: "-50% 0px -50% 0px" }
+    );
+    cle.split(",").forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+    return () => obs.disconnect();
+  }, [cle]);
+  return actif;
 }

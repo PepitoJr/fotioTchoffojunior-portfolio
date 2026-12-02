@@ -316,7 +316,7 @@ function Galerie({ children }) {
                     aria-label={`Voir : ${p.alt}`}
                     onClick={() => allerA(i, i > index ? 1 : -1)}
                     className={cn(
-                      "relative h-12 w-20 shrink-0 overflow-hidden rounded-md border-2 transition-all",
+                      "relative h-12 w-20 shrink-0 overflow-hidden rounded-md border-2 transition-[border-color,opacity]",
                       i === index ? "border-indigo-500 opacity-100" : "border-transparent opacity-50 hover:opacity-90"
                     )}
                   >

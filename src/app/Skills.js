@@ -142,7 +142,7 @@ export default function Skills() {
   return (
     <section id="competences" ref={ref} className="overflow-hidden py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <TitreSection numero="04" label="Compétences" titre="Ma boîte à outils">
+        <TitreSection label="Compétences" titre="Ma boîte à outils">
           Les langages, frameworks et outils que j&apos;utilise pour passer d&apos;une idée à une
           application livrée.
         </TitreSection>
@@ -153,32 +153,30 @@ export default function Skills() {
         <Bandeau items={rangees[1]} x={x2} />
       </div>
 
-      <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
-        {categories.map((cat, i) => (
-          <motion.div
-            key={cat.title}
-            initial={reduce ? false : { opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, delay: (i % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-2xl border border-border bg-card p-6"
-          >
-            <h3 className="mb-4 font-mono font-semibold">{cat.title}</h3>
-            <ul className="flex flex-wrap gap-2">
-              {cat.items.map((item) => (
-                <li
-                  key={item.name}
-                  className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2"
-                >
-                  <span className="text-lg" aria-hidden="true">
-                    {item.icon}
-                  </span>
-                  <span className="text-sm">{item.name}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+      {/* Une ligne par catégorie : pas de cartes inégales ni de vides */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <dl className="divide-y divide-border border-y border-border">
+        {categories.map((cat) => (
+          <div key={cat.title} className="grid gap-4 py-6 md:grid-cols-[16rem_1fr] md:gap-10">
+            <dt className="font-semibold md:pt-2">{cat.title}</dt>
+            <dd>
+              <ul className="flex flex-wrap gap-2">
+                {cat.items.map((item) => (
+                  <li
+                    key={item.name}
+                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2"
+                  >
+                    <span className="text-lg" aria-hidden="true">
+                      {item.icon}
+                    </span>
+                    <span className="text-sm">{item.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
         ))}
+      </dl>
       </div>
     </section>
   );

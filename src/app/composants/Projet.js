@@ -9,7 +9,7 @@ function Projet({ index, nom, description, image, imageContain, tags = [], slug 
       href={`/projets/${slug}`}
       className="group block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
-      <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-300 group-hover:border-primary/60">
+      <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-[border-color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/60 group-active:translate-y-0">
         <div className={`relative aspect-video overflow-hidden ${imageContain ? "bg-black" : "bg-muted"}`}>
           <Image
             src={image}
@@ -17,14 +17,14 @@ function Projet({ index, nom, description, image, imageContain, tags = [], slug 
             height={394}
             wrapperClassName="h-full w-full"
             alt={`Aperçu du projet ${nom}`}
-            className={`${imageContain ? "object-contain" : "object-cover"} h-full w-full group-hover:scale-105`}
+            className={`${imageContain ? "object-contain" : "object-cover"} h-full w-full group-hover:scale-[1.03]`}
           />
-          <span className="absolute left-4 top-4 z-20 rounded-md bg-background/80 px-2 py-1 font-mono text-xs backdrop-blur">
+          <span className="absolute left-4 top-4 z-20 rounded-md bg-background/90 px-2 py-1 font-mono text-xs">
             {String(index + 1).padStart(2, "0")}
           </span>
         </div>
         <div className="flex flex-1 flex-col gap-3 p-6">
-          <h3 className="font-mono text-lg font-semibold transition-colors group-hover:text-marque">
+          <h3 className="text-xl font-semibold tracking-[-0.015em] text-balance transition-colors group-hover:text-marque">
             {nom}
           </h3>
           <p className="line-clamp-3 text-muted-foreground">{description}</p>

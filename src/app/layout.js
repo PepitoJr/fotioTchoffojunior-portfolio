@@ -14,11 +14,17 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+// Couleur de la barre d'état mobile : le thème sombre par défaut ; la navbar la met à jour au changement de thème
+export const viewport = {
+  themeColor: "#0f172a",
+  colorScheme: "dark light",
+};
+
 export const metadata = {
   title: "Portfolio | Junior Fotio Tchoffo",
   description:
     "Développeur Web & Mobile. Découvrez mes compétences, mes projets et contactez-moi pour collaborer.",
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL("https://fotio-tchoffojunior-portfolio.vercel.app"),
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
@@ -28,7 +34,7 @@ export const metadata = {
     title: "Portfolio | Junior Fotio Tchoffo",
     description:
       "Développeur Web & Mobile. Découvrez mes compétences, mes projets et contactez-moi pour collaborer.",
-    url: "https://example.com",
+    url: "https://fotio-tchoffojunior-portfolio.vercel.app",
     siteName: "Portfolio | Junior Fotio Tchoffo",
     images: [
       { url: "/imgs/photo-projets/heroQuizz.png", width: 1200, height: 630, alt: "Aperçu Portfolio" },

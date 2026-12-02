@@ -135,7 +135,7 @@ export default function FastFoodLaravelPage() {
               </h2>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-all">
+                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-[border-color,box-shadow]">
                   <FaLaravel className="text-5xl text-red-600" />
                   <div className="text-center">
                     <div className="font-semibold text-gray-900 dark:text-white">Laravel</div>
@@ -143,7 +143,7 @@ export default function FastFoodLaravelPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-all">
+                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-[border-color,box-shadow]">
                   <SiMysql className="text-5xl text-blue-600" />
                   <div className="text-center">
                     <div className="font-semibold text-gray-900 dark:text-white">MySQL</div>
@@ -151,7 +151,7 @@ export default function FastFoodLaravelPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-all">
+                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-[border-color,box-shadow]">
                   <SiTailwindcss className="text-5xl text-sky-500" />
                   <div className="text-center">
                     <div className="font-semibold text-gray-900 dark:text-white">Tailwind CSS</div>
@@ -159,7 +159,7 @@ export default function FastFoodLaravelPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-all">
+                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-[border-color,box-shadow]">
                   <FaGithub className="text-5xl text-gray-900 dark:text-white" />
                   <div className="text-center">
                     <div className="font-semibold text-gray-900 dark:text-white">Git/GitHub</div>

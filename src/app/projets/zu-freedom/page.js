@@ -174,7 +174,7 @@ export default function ZuFreedomPage() {
               </h2>
 
               <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-all">
+                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-[border-color,box-shadow]">
                   <TbBrandCSharp className="text-5xl text-purple-700 dark:text-purple-400" />
                   <div className="text-center">
                     <div className="font-semibold text-gray-900 dark:text-white">C#</div>
@@ -182,7 +182,7 @@ export default function ZuFreedomPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-all">
+                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-[border-color,box-shadow]">
                   <SiDotnet className="text-5xl text-purple-600 dark:text-purple-400" />
                   <div className="text-center">
                     <div className="font-semibold text-gray-900 dark:text-white">.NET 8</div>
@@ -190,7 +190,7 @@ export default function ZuFreedomPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-all">
+                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-[border-color,box-shadow]">
                   <FaWindows className="text-5xl text-sky-500" />
                   <div className="text-center">
                     <div className="font-semibold text-gray-900 dark:text-white">WinForms</div>
@@ -198,7 +198,7 @@ export default function ZuFreedomPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-all">
+                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-[border-color,box-shadow]">
                   <SiSqlite className="text-5xl text-sky-700" />
                   <div className="text-center">
                     <div className="font-semibold text-gray-900 dark:text-white">SQLite</div>
@@ -206,7 +206,7 @@ export default function ZuFreedomPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-all">
+                <div className="flex flex-col items-center gap-3 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-lg transition-[border-color,box-shadow]">
                   <FaFilePdf className="text-5xl text-red-600" />
                   <div className="text-center">
                     <div className="font-semibold text-gray-900 dark:text-white">iTextSharp</div>

@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# profils Chrome et historique des outils de vérification taste-skill
+.taste-skill/

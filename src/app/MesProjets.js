@@ -4,7 +4,6 @@ import {
   motion,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "framer-motion";
@@ -18,7 +17,6 @@ const introduction =
 
 function MesProjets() {
   const epingle = useScrollytelling();
-  const reduce = useReducedMotion();
   const sectionRef = useRef(null);
   const pisteRef = useRef(null);
   const [distance, setDistance] = useState(0);
@@ -30,7 +28,8 @@ function MesProjets() {
     if (!epingle) return;
     const piste = pisteRef.current;
     const mesurer = () => {
-      const d = Math.max(0, piste.scrollWidth - window.innerWidth);
+      // clientWidth exclut la barre de défilement : la dernière carte finit pile sur le bord droit
+      const d = Math.max(0, piste.scrollWidth - document.documentElement.clientWidth);
       distanceMV.set(d);
       setDistance(d);
     };
@@ -49,21 +48,37 @@ function MesProjets() {
   });
   const x = useTransform([scrollYProgress, distanceMV], ([p, d]) => -p * d);
 
+  // Clavier : la piste bouge par transform, le navigateur ne peut pas y amener une carte
+  // qui reçoit le focus. On fait défiler la page jusqu'à la position qui la montre.
+  const montrerCarte = (i) => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const debut = section.getBoundingClientRect().top + window.scrollY;
+    const cible = debut + (i / (projects.length - 1)) * distanceMV.get();
+    if (Math.abs(window.scrollY - cible) > 2) window.scrollTo({ top: cible });
+  };
+
+  // Rendu React seulement quand le numéro change, pas à chaque image de défilement
+  const actifRef = useRef(0);
   useMotionValueEvent(scrollYProgress, "change", (p) => {
-    setActif(Math.min(projects.length - 1, Math.round(p * (projects.length - 1))));
+    const i = Math.min(projects.length - 1, Math.round(p * (projects.length - 1)));
+    if (i !== actifRef.current) {
+      actifRef.current = i;
+      setActif(i);
+    }
   });
 
   return (
     <section
       id="projets"
       ref={sectionRef}
-      className={`relative bg-muted/30 ${epingle ? "" : "px-4 py-24 sm:px-6"}`}
-      style={epingle ? { height: `calc(${distance}px + 100vh)` } : undefined}
+      className={`relative bg-muted/30 ${epingle ? "" : "py-24"}`}
+      style={epingle ? { height: `calc(${distance}px + 100svh)` } : undefined}
     >
       {epingle ? (
-        <div className="sticky top-0 flex h-screen flex-col justify-center gap-10 overflow-hidden pt-16">
+        <div className="sticky top-0 flex h-svh flex-col justify-center gap-10 overflow-hidden pt-16">
           <div className="mx-auto flex w-full max-w-7xl items-end justify-between gap-8 px-8">
-            <TitreSection numero="03" label="Projets" titre="Mes projets récents">
+            <TitreSection label="Projets" titre="Mes projets récents">
               {introduction}
             </TitreSection>
             <div className="w-48 shrink-0 pb-2" aria-hidden="true">
@@ -83,34 +98,32 @@ function MesProjets() {
           <motion.ul
             ref={pisteRef}
             style={{ x }}
-            className="flex w-max gap-8 px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
+            className="flex w-max gap-8 px-[max(2rem,calc((100%-80rem)/2+2rem))]"
           >
             {projects.map((project, i) => (
-              <li key={project.id} className="w-[clamp(320px,34vw,480px)] shrink-0">
+              <li
+                key={project.id}
+                className="w-[clamp(320px,34vw,480px)] shrink-0"
+                onFocus={() => montrerCarte(i)}
+              >
                 <Projet index={i} {...project} />
               </li>
             ))}
           </motion.ul>
         </div>
       ) : (
-      <div className="mx-auto max-w-7xl">
-        <TitreSection numero="03" label="Projets" titre="Mes projets récents" className="mb-12">
-          {introduction}
-        </TitreSection>
-        <ul className="grid gap-8 sm:grid-cols-2">
-          {projects.map((project, i) => (
-            <motion.li
-              key={project.id}
-              initial={reduce ? false : { opacity: 0, y: 40, scale: 0.97 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <Projet index={i} {...project} />
-            </motion.li>
-          ))}
-        </ul>
-      </div>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <TitreSection label="Projets" titre="Mes projets récents" className="mb-12">
+            {introduction}
+          </TitreSection>
+          <ul className="grid gap-8 sm:grid-cols-2">
+            {projects.map((project, i) => (
+              <li key={project.id}>
+                <Projet index={i} {...project} />
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </section>
   );

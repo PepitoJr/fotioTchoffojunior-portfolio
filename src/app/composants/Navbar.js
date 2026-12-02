@@ -4,7 +4,9 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import Logo from "@/app/composants/Logo";
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { useSectionActive } from "./scrollytelling";
 
 const navLinks = [
   { href: "/#histoire", label: "Histoire" },
@@ -12,6 +14,8 @@ const navLinks = [
   { href: "/#competences", label: "Compétences" },
   { href: "/#contact", label: "Contact" },
 ];
+// L'intro est observée aussi : en remontant tout en haut, plus aucun lien n'est surligné
+const sectionIds = ["intro", ...navLinks.map((l) => l.href.split("#")[1])];
 
 function Navbar() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -22,6 +26,16 @@ function Navbar() {
     () => false
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // Section en cours, seulement sur la page d'accueil (les pages projets n'ont pas ces sections)
+  const pathname = usePathname();
+  const actif = useSectionActive(pathname === "/" ? sectionIds : []);
+
+  // La barre d'état du téléphone suit le thème choisi (fond de la navbar)
+  useEffect(() => {
+    if (!resolvedTheme) return;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", resolvedTheme === "dark" ? "#0f172a" : "#f8fafc");
+  }, [resolvedTheme]);
   const { scrollYProgress } = useScroll();
   const progression = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
 
@@ -34,15 +48,21 @@ function Navbar() {
           </Link>
 
           <nav aria-label="Navigation principale" className="hidden items-center gap-8 md:flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="font-mono text-sm text-muted-foreground transition-colors hover:text-marque"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const estActif = actif === link.href.split("#")[1];
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={estActif ? "location" : undefined}
+                  className={`inline-flex h-11 items-center font-mono text-sm transition-colors hover:text-marque ${
+                    estActif ? "text-marque" : "text-muted-foreground"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2">

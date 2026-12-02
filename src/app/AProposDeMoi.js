@@ -2,7 +2,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Monitor, Server, Smartphone } from "lucide-react";
 import { useRef } from "react";
-import { Apparition, TitreSection, useScrollytelling } from "./composants/scrollytelling";
+import { Allumage, TitreSection, useScrollytelling } from "./composants/scrollytelling";
 
 const texte =
   "Je suis un développeur, spécialisé dans le développement d'applications web et mobile. À travers mes projets, je mets en pratique mes compétences techniques tout en développant une approche rigoureuse et professionnelle. Ce portfolio me permet de partager mon travail et de démontrer ma motivation à évoluer dans le domaine du numérique.";
@@ -15,7 +15,7 @@ const piliers = [
 
 function Mot({ children, progress, range }) {
   const reduce = useReducedMotion();
-  const opacity = useTransform(progress, range, reduce ? [1, 1] : [0.15, 1]);
+  const opacity = useTransform(progress, range, reduce ? [1, 1] : [0.3, 1]);
   return (
     <motion.span style={{ opacity }} className="mr-[0.25em] inline-block">
       {children}
@@ -46,14 +46,14 @@ function AProposDeMoi() {
   const mots = texte.split(" ");
 
   return (
-    <section id="histoire" ref={sectionRef} className="relative lg:motion-safe:h-[300vh]">
-      <div className="flex items-center py-24 lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:h-screen lg:motion-safe:py-0">
+    <section id="histoire" ref={sectionRef} className="relative lg:motion-safe:h-[240vh]">
+      <div className="flex items-center py-24 lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:h-svh lg:motion-safe:py-0">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:gap-20 lg:px-8">
           <div>
-            <TitreSection numero="02" label="Histoire" titre="À propos de moi" />
+            <TitreSection label="Histoire" titre="À propos de moi" />
             <p
               ref={texteRef}
-              className="mt-8 text-2xl font-medium leading-snug xl:text-3xl"
+              className="mt-8 text-2xl font-medium leading-snug tracking-[-0.01em] text-pretty xl:text-3xl"
             >
               {mots.map((mot, i) => (
                 <Mot
@@ -72,37 +72,35 @@ function AProposDeMoi() {
               Je code principalement avec ces technologies :
             </p>
             {piliers.map(({ titre, techno, icone: Icone }, i) => (
-              <Apparition
+              <Allumage
                 key={titre}
                 epingle={epingle}
                 progress={progressSection}
                 range={[0.52 + i * 0.08, 0.6 + i * 0.08]}
-                delai={i * 0.1}
                 className="flex items-center gap-4 rounded-xl border border-border bg-card p-5"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-marque">
                   <Icone size={22} aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-mono font-semibold">{titre}</p>
+                  <p className="font-semibold">{titre}</p>
                   <p className="text-muted-foreground">{techno}</p>
                 </div>
-              </Apparition>
+              </Allumage>
             ))}
 
-            <Apparition
+            <Allumage
               epingle={epingle}
               progress={progressSection}
               range={[0.82, 0.92]}
-              delai={0.3}
               className="rounded-xl border border-primary/40 bg-primary/5 p-6"
             >
               <p className="font-mono text-sm text-marque">Ce que je recherche</p>
-              <p className="mt-2 text-lg leading-relaxed">
+              <p className="mt-2 text-lg leading-relaxed text-pretty">
                 Des opportunités freelance ou un poste où je peux contribuer à un produit à
                 impact, apprendre avec une équipe, et livrer rapidement avec qualité.
               </p>
-            </Apparition>
+            </Allumage>
           </div>
         </div>
       </div>

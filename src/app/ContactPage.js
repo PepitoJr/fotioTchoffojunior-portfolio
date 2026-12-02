@@ -1,8 +1,7 @@
 "use client";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Loader2, Mail, Phone } from "lucide-react";
-import { useRef, useState } from "react";
-import { FaGithub } from "react-icons/fa";
+import { useState } from "react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const coordonnees = [
   { label: "Téléphone", valeur: "+1 438 875 2764", href: "tel:+14388752764", icone: Phone },
@@ -19,18 +18,20 @@ const coordonnees = [
     icone: FaGithub,
     externe: true,
   },
+  {
+    label: "LinkedIn",
+    valeur: "in/junior-fotio-tchoffo",
+    href: "https://www.linkedin.com/in/junior-fotio-tchoffo-740163243/",
+    icone: FaLinkedin,
+    externe: true,
+  },
 ];
 
 const champ =
-  "w-full rounded-lg border border-border bg-background px-4 py-3 text-base placeholder:text-muted-foreground/70 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40";
+  "w-full rounded-lg border border-border bg-background px-4 py-3 text-base placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40";
 
 export default function ContactPage() {
   const [statut, setStatut] = useState("repos");
-  const titreRef = useRef(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: titreRef, offset: ["start end", "center 0.45"] });
-  const echelle = useTransform(scrollYProgress, [0, 1], [reduce ? 1 : 0.8, 1]);
-  const opacite = useTransform(scrollYProgress, [0, 1], [reduce ? 1 : 0.2, 1]);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -51,37 +52,26 @@ export default function ContactPage() {
   }
 
   return (
-    <section id="contact" className="relative overflow-hidden px-4 pt-24 sm:px-6 lg:px-8">
-      <div aria-hidden="true" className="fond-grille absolute inset-0 -z-10" />
-      <div className="mx-auto max-w-7xl">
-        <motion.div
-          ref={titreRef}
-          style={{ scale: echelle, opacity: opacite }}
-          className="origin-left"
-        >
-          <p className="font-mono text-sm text-marque">05 / Contact</p>
-          <h2 className="mt-3 font-mono text-4xl font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl">
-            Une idée, un projet, une <span className="text-marque">opportunité</span> ?
+    <section id="contact" className="relative overflow-hidden pt-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div>
+          <p className="font-mono text-sm text-marque">Contact</p>
+          <h2 className="mt-3 text-5xl font-semibold tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">
+            Une idée, un projet, une <span className="text-marque">opportunité</span>{" "}?
           </h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+          <p className="mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">
             Envoyez-moi un message, je vous réponds rapidement.
           </p>
-        </motion.div>
+        </div>
 
         <div className="mt-16 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <ul className="space-y-4">
-            {coordonnees.map(({ label, valeur, href, icone: Icone, externe }, i) => (
-              <motion.li
-                key={label}
-                initial={reduce ? false : { opacity: 0, x: -24 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-              >
+            {coordonnees.map(({ label, valeur, href, icone: Icone, externe }) => (
+              <li key={label}>
                 <a
                   href={href}
                   {...(externe && { target: "_blank", rel: "noopener noreferrer" })}
-                  className="group flex items-center gap-4 rounded-xl border border-border bg-card p-5 transition-colors duration-200 hover:border-primary/60"
+                  className="group flex items-center gap-4 rounded-xl border border-border bg-card p-5 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/60 active:translate-y-0"
                 >
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-marque">
                     <Icone size={20} aria-hidden="true" />
@@ -93,19 +83,15 @@ export default function ContactPage() {
                     </span>
                   </span>
                 </a>
-              </motion.li>
+              </li>
             ))}
           </ul>
 
-          <motion.form
+          <form
             onSubmit={handleSubmit}
-            initial={reduce ? false : { opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
             className="space-y-5 rounded-2xl border border-border bg-card p-6 md:p-8"
           >
-            <h3 className="font-mono text-xl font-semibold">Envoyez-moi un message</h3>
+            <h3 className="text-xl font-semibold tracking-[-0.015em]">Envoyez-moi un message</h3>
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className="mb-2 block text-sm font-medium">
@@ -145,7 +131,7 @@ export default function ContactPage() {
             <button
               type="submit"
               disabled={statut === "envoi"}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 font-semibold text-primary-foreground transition-opacity duration-200 hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 font-semibold text-primary-foreground transition-[opacity,transform] duration-200 hover:opacity-90 active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
             >
               {statut === "envoi" && <Loader2 size={18} className="animate-spin" aria-hidden="true" />}
               {statut === "envoi" ? "Envoi en cours..." : "Envoyer le message"}
@@ -159,12 +145,14 @@ export default function ContactPage() {
                 </span>
               )}
             </p>
-          </motion.form>
+          </form>
         </div>
 
         <footer className="mt-24 flex flex-col gap-2 border-t border-border py-8 font-mono text-sm text-muted-foreground sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} Junior Fotio Tchoffo</p>
-          <p>Fait avec Next.js et Framer Motion</p>
+          <a href="#intro" className="inline-flex min-h-11 items-center transition-colors hover:text-foreground sm:min-h-0">
+            Retour en haut
+          </a>
         </footer>
       </div>
     </section>
