@@ -33,6 +33,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
   --color-marque: var(--marque-texte);
+  --color-marque-titre: var(--marque-titre);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -112,6 +113,8 @@ select {
      le même dans les deux thèmes. Seul le petit texte orange sur fond clair
      prend un orange plus profond (--marque-texte) pour rester lisible. */
   --marque-texte: #c2410c;
+  /* Mots orange des grands titres : au plus près du logo tout en gardant 3:1 sur fond clair */
+  --marque-titre: #da6c1c;
   --background: #f8fafc;
   --foreground: #0f172a;
   --card: #ffffff;
@@ -155,6 +158,7 @@ select {
   --primary: #e87f2c;
   --primary-foreground: #0f172a;
   --marque-texte: #e87f2c;
+  --marque-titre: #e87f2c;
   --secondary: #334155;
   --secondary-foreground: #f8fafc;
   --muted: #272f42;

@@ -57,7 +57,7 @@ export default function ContactPage() {
         <div>
           <p className="font-mono text-sm text-marque">Contact</p>
           <h2 className="mt-3 text-5xl font-semibold tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">
-            Une idée, un projet, une <span className="text-marque">opportunité</span>{" "}?
+            Une idée, un projet, une <span className="text-marque-titre">opportunité</span>{" "}?
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">
             Envoyez-moi un message, je vous réponds rapidement.

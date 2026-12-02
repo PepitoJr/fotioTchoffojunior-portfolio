@@ -48,7 +48,7 @@ function Hero() {
                 {mots.map((mot, i) => (
                   <span key={mot} className="mr-[0.25em] inline-block overflow-hidden pb-1 align-bottom">
                     <motion.span
-                      className={`inline-block ${mot === "&" ? "text-marque" : ""}`}
+                      className={`inline-block ${mot === "&" ? "text-marque-titre" : ""}`}
                       initial={reduce ? false : { transform: "translateY(110%)" }}
                       animate={{ transform: "translateY(0%)" }}
                       transition={{ duration: 0.75, delay: delaisMots[i], ease }}
