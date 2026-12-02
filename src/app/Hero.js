@@ -87,7 +87,7 @@ function Hero() {
               </a>
               <a
                 href="#projets"
-                className="inline-flex h-12 items-center rounded-lg border border-primary/60 px-6 font-medium text-marque transition-[background-color,transform] duration-200 hover:bg-primary/10 active:scale-[0.98]"
+                className="inline-flex h-12 items-center rounded-lg border border-primary px-6 font-medium text-foreground transition-[background-color,transform] duration-200 hover:bg-primary/10 active:scale-[0.98] dark:text-marque"
               >
                 Voir mes projets
               </a>
