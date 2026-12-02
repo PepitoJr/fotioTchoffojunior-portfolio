@@ -1,101 +1,112 @@
 "use client";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import Image from "@/app/composants/ImageChargement";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+
+const navLinks = [
+  { href: "/#histoire", label: "Histoire" },
+  { href: "/#projets", label: "Projets" },
+  { href: "/#competences", label: "Compétences" },
+  { href: "/#contact", label: "Contact" },
+];
 
 function Navbar() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
+  // Vrai seulement côté client : le thème n'est connu qu'après le montage
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-
-  const navLinks = [
-    { href: "/#projets", label: "Projets" },
-    { href: "/#competences", label: "Compétences" },
-    { href: "/#contact", label: "Contact" },
-  ];
-
-  const handleLinkClick = () => {
-    setMobileMenuOpen(false);
-  };
+  const { scrollYProgress } = useScroll();
+  const progression = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur bg-white/80 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
+    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
             <Image
               src="/imgs/photo-moi/monLogo.png"
               alt="Logo Portfolio"
-              width={65}
-              height={65}
+              width={44}
+              height={44}
               wrapperClassName="shrink-0 rounded-lg"
               className="object-contain"
             />
-            <span className="text-2xl font-bold text-gray-900 dark:text-white">
-              Portfolio
-            </span>
+            <span className="font-mono text-lg font-semibold">Portfolio</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav aria-label="Navigation principale" className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                className="font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
               >
                 {link.label}
               </Link>
             ))}
           </nav>
 
-          {/* Right side buttons */}
-          <div className="flex items-center gap-3">
-            {/* Theme toggle */}
+          <div className="flex items-center gap-2">
             {mounted && (
               <button
-                aria-label="Basculer le thème"
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                aria-label={resolvedTheme === "dark" ? "Passer au thème clair" : "Passer au thème sombre"}
+                onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border transition-colors hover:bg-muted"
               >
-                {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+                {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
               </button>
             )}
-
-            {/* Mobile menu button */}
             <button
-              aria-label="Menu mobile"
+              aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+              aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border transition-colors hover:bg-muted md:hidden"
             >
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <nav className="md:hidden py-4 border-t border-gray-200 dark:border-gray-800">
-            <div className="flex flex-col space-y-3">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={handleLinkClick}
-                  className="px-4 py-2 text-base font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </nav>
-        )}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.nav
+              aria-label="Navigation mobile"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}
+              transition={{ duration: 0.2 }}
+              className="border-t border-border py-4 md:hidden"
+            >
+              <div className="flex flex-col gap-1">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-lg px-4 py-3 font-mono text-base transition-colors hover:bg-muted hover:text-primary"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
       </div>
+
+      {/* Progression de lecture */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progression }}
+        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary"
+      />
     </header>
   );
 }

@@ -1,92 +1,152 @@
 "use client";
-import { motion } from "framer-motion";
-import { Download } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowDown, Download } from "lucide-react";
+import { useRef } from "react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Image from "@/app/composants/ImageChargement";
-import Link from "next/link";
+
+const mots = ["Développeur", "Web", "&", "Mobile"];
+const ease = [0.22, 1, 0.36, 1];
+
 function Hero() {
+  const ref = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+
+  // En quittant l'intro, le texte remonte et s'efface, la photo recule
+  const texteY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -120]);
+  const texteOpacite = useTransform(scrollYProgress, [0, 0.7], [1, reduce ? 1 : 0]);
+  const photoY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
+  const photoEchelle = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 0.86]);
+  const photoRotation = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -4]);
+  const haloY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "60%"]);
+
+  const entree = (delai) => ({
+    initial: reduce ? false : { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.6, delay: delai, ease },
+  });
+
   return (
-    <section className="min-h-[calc(100vh-4rem)] flex items-center">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="space-y-4"
+    <section
+      id="intro"
+      ref={ref}
+      className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden"
+    >
+      <div aria-hidden="true" className="fond-grille absolute inset-0 -z-10" />
+      <motion.div
+        aria-hidden="true"
+        style={{ y: haloY }}
+        className="absolute -top-32 right-[-10%] -z-10 h-[32rem] w-[32rem] rounded-full bg-primary/20 blur-3xl"
+      />
+
+      <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.25fr_0.75fr]">
+          <motion.div style={{ y: texteY, opacity: texteOpacite }} className="space-y-8">
+            <motion.p
+              {...entree(0)}
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1.5 text-sm text-muted-foreground backdrop-blur"
             >
-              <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400">
-                Salut, je suis Junior Fotio Tchoffo
-              </p>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight">
-                Développeur Web & Mobile
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 motion-safe:animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+              </span>
+              Ouvert au freelance et aux postes
+            </motion.p>
+
+            <div className="space-y-4">
+              <motion.p {...entree(0.05)} className="font-mono text-base text-primary md:text-lg">
+                {"// Salut, je suis Junior Fotio Tchoffo"}
+              </motion.p>
+              <h1 className="font-mono text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl">
+                {mots.map((mot, i) => (
+                  <span key={mot} className="mr-[0.25em] inline-block overflow-hidden pb-1 align-bottom">
+                    <motion.span
+                      className={`inline-block ${mot === "&" ? "text-primary" : ""}`}
+                      initial={reduce ? false : { y: "110%" }}
+                      animate={{ y: 0 }}
+                      transition={{ duration: 0.8, delay: 0.15 + i * 0.08, ease }}
+                    >
+                      {mot}
+                    </motion.span>
+                  </span>
+                ))}
               </h1>
-              <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl">
-                Je conçois des applications web et mobiles modernes qui ont un
-                sens pour les utilisateurs.
-              </p>
+              <motion.p {...entree(0.5)} className="max-w-xl text-lg text-muted-foreground md:text-xl">
+                Je conçois des applications web et mobiles modernes qui ont un sens pour les
+                utilisateurs.
+              </motion.p>
+            </div>
+
+            <motion.div {...entree(0.65)} className="flex flex-wrap items-center gap-3">
+              <a
+                href="/cv/CV_Junior_Fotio_Tchoffo.pdf"
+                download
+                className="inline-flex h-12 items-center gap-2 rounded-lg bg-primary px-6 font-medium text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5"
+              >
+                <Download size={18} aria-hidden="true" />
+                Mon CV
+              </a>
+              <a
+                href="#projets"
+                className="inline-flex h-12 items-center rounded-lg border border-primary/60 px-6 font-medium text-primary transition-colors duration-200 hover:bg-primary/10"
+              >
+                Voir mes projets
+              </a>
+              <a
+                href="https://github.com/PepitoJr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center gap-2 rounded-lg border border-border px-4 font-medium transition-colors duration-200 hover:bg-muted"
+              >
+                <FaGithub size={18} aria-hidden="true" />
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/junior-fotio-tchoffo-740163243/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center gap-2 rounded-lg border border-border px-4 font-medium transition-colors duration-200 hover:bg-muted"
+              >
+                <FaLinkedin size={18} aria-hidden="true" />
+                LinkedIn
+              </a>
             </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <div className="flex items-center gap-4 flex-wrap">
-                <a
-                  href="/cv/CV_Junior_Fotio_Tchoffo.pdf"
-                  download
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-indigo-600 text-white text-base font-medium hover:bg-indigo-700 transition-all duration-200 shadow-md"
-                >
-                  <Download size={20} />
-                  mon CV
-                </a>
-                <Link
-                  target="_blank"
-                  href="https://github.com/PepitoJr"
-                  className="px-6 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-200"
-                >
-                  Github
-                </Link>
-                <Link
-                  target="_blank"
-                  href="https://www.linkedin.com/in/junior-fotio-tchoffo-740163243/"
-                  className="px-6 py-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-200"
-                >
-                  LinkedIn
-                </Link>
-                <a
-                  href="#projets"
-                  className="px-6 py-3 rounded-lg border-2 border-indigo-600 dark:border-indigo-500 text-indigo-600 dark:text-indigo-400 text-base font-medium hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all duration-200"
-                >
-                  Voir mes projets
-                </a>
-              </div>
-            </motion.div>
-          </div>
+          </motion.div>
+
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex justify-center md:justify-end"
+            style={{ y: photoY, scale: photoEchelle, rotate: photoRotation }}
+            className="relative mx-auto w-full max-w-sm lg:max-w-none"
           >
-            <div className="relative">
+            <motion.div
+              initial={reduce ? false : { opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.9, delay: 0.2, ease }}
+              className="relative"
+            >
+              <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-2xl border border-primary/50" />
               <Image
-                className="rounded-2xl shadow-2xl w-full max-w-md object-cover"
+                className="aspect-[4/5] w-full rounded-2xl object-cover"
                 wrapperClassName="rounded-2xl"
                 src="/imgs/photo-moi/juniorportfolio.jpeg"
-                alt="photo de profil"
-                width={400}
-                height={400}
+                alt="Portrait de Junior Fotio Tchoffo"
+                width={480}
+                height={600}
                 priority
               />
-              <div className="absolute -z-10 top-8 right-8 w-full h-full bg-indigo-600/10 rounded-2xl"></div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>
+
+      <motion.a
+        href="#histoire"
+        style={{ opacity: texteOpacite }}
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-xs text-muted-foreground md:flex"
+      >
+        Défiler
+        <ArrowDown size={16} aria-hidden="true" className="motion-safe:animate-bounce" />
+      </motion.a>
     </section>
   );
 }

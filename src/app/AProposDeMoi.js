@@ -1,51 +1,108 @@
-function AProposDeMoi() {
-  return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        <div className="space-y-16">
-          <div className="space-y-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-center bg-linear-to-r from-gray-900 to-indigo-600 dark:from-gray-100 dark:to-indigo-400 bg-clip-text text-transparent">
-              À propos de moi
-            </h2>
-            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed text-center max-w-3xl mx-auto">
-              Je suis un développeur, spécialisé dans le développement
-              d&apos;applications web et mobile. À travers mes projets, je mets en
-              pratique mes compétences techniques tout en développant une approche
-              rigoureuse et professionnelle. Ce portfolio me permet de partager
-              mon travail et de démontrer ma motivation à évoluer dans le domaine
-              du numérique.
-            </p>
+"use client";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { Monitor, Server, Smartphone } from "lucide-react";
+import { useRef } from "react";
+import { Apparition, TitreSection, useScrollytelling } from "./composants/scrollytelling";
 
-            <div className="pt-6">
-              <p className="text-lg font-semibold text-gray-900 dark:text-white mb-4 text-center">
-                Je code principalement avec ces technologies :
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="bg-linear-to-br from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-indigo-900/20 p-5 rounded-xl border border-blue-200 dark:border-indigo-800 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                  <p className="font-semibold text-gray-900 dark:text-white mb-2">Front-end</p>
-                  <p className="text-gray-700 dark:text-gray-300">React, Next.js, Tailwind</p>
-                </div>
-                <div className="bg-linear-to-br from-green-50 to-emerald-50 dark:from-gray-800 dark:to-green-900/20 p-5 rounded-xl border border-green-200 dark:border-green-800 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                  <p className="font-semibold text-gray-900 dark:text-white mb-2">Back-end</p>
-                  <p className="text-gray-700 dark:text-gray-300">Node.js/Express, Symfony, .NET</p>
-                </div>
-                <div className="bg-linear-to-br from-purple-50 to-pink-50 dark:from-gray-800 dark:to-purple-900/20 p-5 rounded-xl border border-purple-200 dark:border-purple-800 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                  <p className="font-semibold text-gray-900 dark:text-white mb-2">Mobile</p>
-                  <p className="text-gray-700 dark:text-gray-300">Kotlin et React Native</p>
-                </div>
-              </div>
-            </div>
+const texte =
+  "Je suis un développeur, spécialisé dans le développement d'applications web et mobile. À travers mes projets, je mets en pratique mes compétences techniques tout en développant une approche rigoureuse et professionnelle. Ce portfolio me permet de partager mon travail et de démontrer ma motivation à évoluer dans le domaine du numérique.";
+
+const piliers = [
+  { titre: "Front-end", techno: "React, Next.js, Tailwind", icone: Monitor },
+  { titre: "Back-end", techno: "Node.js/Express, Symfony, .NET", icone: Server },
+  { titre: "Mobile", techno: "Kotlin et React Native", icone: Smartphone },
+];
+
+function Mot({ children, progress, range }) {
+  const reduce = useReducedMotion();
+  const opacity = useTransform(progress, range, reduce ? [1, 1] : [0.15, 1]);
+  return (
+    <motion.span style={{ opacity }} className="mr-[0.25em] inline-block">
+      {children}
+    </motion.span>
+  );
+}
+
+function AProposDeMoi() {
+  const epingle = useScrollytelling();
+  const sectionRef = useRef(null);
+  const texteRef = useRef(null);
+
+  // Épinglé : la section défile sous un écran fixe. Sinon : le paragraphe traverse l'écran.
+  const { scrollYProgress: progressSection } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+  const { scrollYProgress: progressTexte } = useScroll({
+    target: texteRef,
+    offset: ["start 0.85", "end 0.5"],
+  });
+
+  const progressMots = useTransform(
+    epingle ? progressSection : progressTexte,
+    epingle ? [0.02, 0.5] : [0, 1],
+    [0, 1]
+  );
+  const mots = texte.split(" ");
+
+  return (
+    <section id="histoire" ref={sectionRef} className="relative lg:motion-safe:h-[300vh]">
+      <div className="flex items-center py-24 lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:h-screen lg:motion-safe:py-0">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:gap-20 lg:px-8">
+          <div>
+            <TitreSection numero="02" label="Histoire" titre="À propos de moi" />
+            <p
+              ref={texteRef}
+              className="mt-8 text-2xl font-medium leading-snug xl:text-3xl"
+            >
+              {mots.map((mot, i) => (
+                <Mot
+                  key={i}
+                  progress={progressMots}
+                  range={[i / mots.length, (i + 1) / mots.length]}
+                >
+                  {mot}
+                </Mot>
+              ))}
+            </p>
           </div>
 
-          <div className="bg-linear-to-br from-gray-50 to-indigo-50 dark:from-gray-800 dark:to-indigo-900/20 p-8 md:p-10 rounded-2xl border border-gray-200 dark:border-gray-700">
-            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4 text-center">
-              Ce que je recherche
-            </h3>
-            <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 leading-relaxed text-center">
-              Des opportunités freelance ou un poste où je peux contribuer à un
-              produit à impact, apprendre avec une équipe, et livrer rapidement
-              avec qualité.
+          <div className="space-y-4">
+            <p className="font-mono text-sm text-muted-foreground">
+              Je code principalement avec ces technologies :
             </p>
+            {piliers.map(({ titre, techno, icone: Icone }, i) => (
+              <Apparition
+                key={titre}
+                epingle={epingle}
+                progress={progressSection}
+                range={[0.52 + i * 0.08, 0.6 + i * 0.08]}
+                delai={i * 0.1}
+                className="flex items-center gap-4 rounded-xl border border-border bg-card p-5"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <Icone size={22} aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-mono font-semibold">{titre}</p>
+                  <p className="text-muted-foreground">{techno}</p>
+                </div>
+              </Apparition>
+            ))}
+
+            <Apparition
+              epingle={epingle}
+              progress={progressSection}
+              range={[0.82, 0.92]}
+              delai={0.3}
+              className="rounded-xl border border-primary/40 bg-primary/5 p-6"
+            >
+              <p className="font-mono text-sm text-primary">Ce que je recherche</p>
+              <p className="mt-2 text-lg leading-relaxed">
+                Des opportunités freelance ou un poste où je peux contribuer à un produit à
+                impact, apprendre avec une équipe, et livrer rapidement avec qualité.
+              </p>
+            </Apparition>
           </div>
         </div>
       </div>

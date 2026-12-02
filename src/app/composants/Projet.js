@@ -1,43 +1,53 @@
 "use client";
-import Image from "@/app/composants/ImageChargement";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import Image from "@/app/composants/ImageChargement";
 
-function Projet({ nom, description, image, imageContain, slug }) {
+function Projet({ index, nom, description, image, imageContain, tags = [], slug }) {
   return (
-    <Link href={`/projets/${slug}`} className="group block h-full">
-      <div className="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300 h-full flex flex-col">
-        <div
-          className={`relative aspect-video overflow-hidden ${imageContain ? "bg-black" : "bg-gray-100 dark:bg-gray-700"}`}
-        >
+    <Link
+      href={`/projets/${slug}`}
+      className="group block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+    >
+      <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-300 group-hover:border-primary/60">
+        <div className={`relative aspect-video overflow-hidden ${imageContain ? "bg-black" : "bg-muted"}`}>
           <Image
             src={image}
             width={700}
-            height={600}
+            height={394}
             wrapperClassName="h-full w-full"
             alt={`Aperçu du projet ${nom}`}
-            className={`${imageContain ? "object-contain" : "object-cover"} w-full h-full group-hover:scale-105 transition-transform duration-300`}
+            className={`${imageContain ? "object-contain" : "object-cover"} h-full w-full group-hover:scale-105`}
           />
+          <span className="absolute left-4 top-4 z-20 rounded-md bg-background/80 px-2 py-1 font-mono text-xs backdrop-blur">
+            {String(index + 1).padStart(2, "0")}
+          </span>
         </div>
-        <div className="p-6 flex-1 flex flex-col">
-          <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+        <div className="flex flex-1 flex-col gap-3 p-6">
+          <h3 className="font-mono text-lg font-semibold transition-colors group-hover:text-primary">
             {nom}
           </h3>
-          <p className="text-gray-600 dark:text-gray-300 text-base leading-relaxed flex-1">
-            {description}
-          </p>
-          <div className="mt-4 flex items-center text-indigo-600 dark:text-indigo-400 font-medium text-sm group-hover:gap-2 transition-all">
+          <p className="line-clamp-3 text-muted-foreground">{description}</p>
+          <ul className="flex flex-wrap gap-2" aria-label="Technologies">
+            {tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full border border-border px-2.5 py-0.5 font-mono text-xs text-muted-foreground"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+          <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-primary">
             Voir le projet
-            <svg
-              className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </div>
+            <ArrowUpRight
+              size={16}
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </span>
         </div>
-      </div>
+      </article>
     </Link>
   );
 }

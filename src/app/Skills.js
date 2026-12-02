@@ -1,4 +1,8 @@
+"use client";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Code2 } from "lucide-react";
+import { useRef } from "react";
+import { TitreSection } from "./composants/scrollytelling";
 import {
   FaDatabase,
   FaJava,
@@ -103,38 +107,78 @@ const categories = [
     ],
   },
 ];
-export default function Skills() {
+const tous = categories.flatMap((c) => c.items);
+const rangees = [tous.slice(0, Math.ceil(tous.length / 2)), tous.slice(Math.ceil(tous.length / 2))];
+
+function Pastille({ item }) {
   return (
-    <section id="competences" className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold mb-10 text-center bg-linear-to-r from-gray-600 to-purple-600 bg-clip-text text-transparent">
-          Compétences
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {categories.map((cat) => (
-            <div
-              key={cat.title}
-              className="p-6 rounded-xl border border-gray-200 dark:border-gray-700 hover:shadow-lg transition"
-            >
-              <h3 className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200">
-                {cat.title}
-              </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                {cat.items.map((item) => (
-                  <div
-                    key={item.name}
-                    className="flex items-center gap-3 p-3 rounded-lg border border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/40"
-                  >
-                    <span className="text-xl">{item.icon}</span>
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                      {item.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+    <span className="inline-flex shrink-0 items-center gap-3 rounded-full border border-border bg-card px-5 py-3">
+      <span className="text-2xl">{item.icon}</span>
+      <span className="font-mono text-sm md:text-base">{item.name}</span>
+    </span>
+  );
+}
+
+// Bandeau décoratif qui glisse avec le scroll (le contenu réel est dans la grille)
+function Bandeau({ items, x }) {
+  return (
+    <div className="bandeau-masque overflow-hidden">
+      <motion.div style={{ x }} className="flex w-max gap-4">
+        {[...items, ...items].map((item, i) => (
+          <Pastille key={i} item={item} />
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
+export default function Skills() {
+  const ref = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const x1 = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "-35%"]);
+  const x2 = useTransform(scrollYProgress, [0, 1], reduce ? ["-20%", "-20%"] : ["-35%", "0%"]);
+
+  return (
+    <section id="competences" ref={ref} className="overflow-hidden py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <TitreSection numero="04" label="Compétences" titre="Ma boîte à outils">
+          Les langages, frameworks et outils que j&apos;utilise pour passer d&apos;une idée à une
+          application livrée.
+        </TitreSection>
+      </div>
+
+      <div aria-hidden="true" className="my-14 space-y-4">
+        <Bandeau items={rangees[0]} x={x1} />
+        <Bandeau items={rangees[1]} x={x2} />
+      </div>
+
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
+        {categories.map((cat, i) => (
+          <motion.div
+            key={cat.title}
+            initial={reduce ? false : { opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5, delay: (i % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="rounded-2xl border border-border bg-card p-6"
+          >
+            <h3 className="mb-4 font-mono font-semibold">{cat.title}</h3>
+            <ul className="flex flex-wrap gap-2">
+              {cat.items.map((item) => (
+                <li
+                  key={item.name}
+                  className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2"
+                >
+                  <span className="text-lg" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                  <span className="text-sm">{item.name}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        ))}
       </div>
     </section>
   );
