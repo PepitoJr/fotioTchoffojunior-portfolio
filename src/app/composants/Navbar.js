@@ -30,12 +30,21 @@ function Navbar() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
+            {/* Logo marine en thème clair, variante claire en thème sombre */}
             <Image
               src="/imgs/photo-moi/monLogo.png"
-              alt="Logo Portfolio"
+              alt="Logo Pepito Junior"
               width={44}
               height={44}
-              wrapperClassName="shrink-0 rounded-lg"
+              wrapperClassName="shrink-0 rounded-lg dark:hidden"
+              className="object-contain"
+            />
+            <Image
+              src="/imgs/photo-moi/monLogoClair.png"
+              alt="Logo Pepito Junior"
+              width={44}
+              height={44}
+              wrapperClassName="hidden shrink-0 rounded-lg dark:block"
               className="object-contain"
             />
             <span className="font-mono text-lg font-semibold">Portfolio</span>

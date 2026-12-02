@@ -72,6 +72,29 @@ function Hero() {
                   </span>
                 ))}
               </h1>
+              {/* La vague du logo se trace comme une signature */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 240 32"
+                fill="none"
+                className="h-6 w-48 text-primary sm:h-8 sm:w-64"
+              >
+                {[
+                  { d: "M3 24 C 60 13, 140 4, 237 6", largeur: 6, delai: 0.55 },
+                  { d: "M34 29 C 100 21, 170 15, 235 13", largeur: 2, delai: 0.75 },
+                ].map(({ d, largeur, delai }) => (
+                  <motion.path
+                    key={d}
+                    d={d}
+                    stroke="currentColor"
+                    strokeWidth={largeur}
+                    strokeLinecap="round"
+                    initial={reduce ? false : { pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: 0.9, delay: delai, ease: [0.65, 0, 0.35, 1] }}
+                  />
+                ))}
+              </svg>
               <motion.p {...entree(0.5)} className="max-w-xl text-lg text-muted-foreground md:text-xl">
                 Je conçois des applications web et mobiles modernes qui ont un sens pour les
                 utilisateurs.

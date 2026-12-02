@@ -45,21 +45,21 @@
   --radius-4xl: calc(var(--radius) + 16px);
 }
 
-/* L'ancien accent indigo pointe vers le vert du design system,
+/* L'ancien accent indigo pointe vers l'orange de la marque,
    pour que les pages projets suivent sans être réécrites.
    600 et 700 sont décalés d'un cran pour garder un contraste lisible en clair. */
 @theme {
-  --color-indigo-50: oklch(98.2% 0.018 155.826);
-  --color-indigo-100: oklch(96.2% 0.044 156.743);
-  --color-indigo-200: oklch(92.5% 0.084 155.995);
-  --color-indigo-300: oklch(87.1% 0.15 154.449);
-  --color-indigo-400: oklch(79.2% 0.209 151.711);
-  --color-indigo-500: oklch(72.3% 0.219 149.579);
-  --color-indigo-600: oklch(52.7% 0.154 150.069);
-  --color-indigo-700: oklch(44.8% 0.119 151.328);
-  --color-indigo-800: oklch(44.8% 0.119 151.328);
-  --color-indigo-900: oklch(39.3% 0.095 152.535);
-  --color-indigo-950: oklch(26.6% 0.065 152.934);
+  --color-indigo-50: oklch(98% 0.016 73.684);
+  --color-indigo-100: oklch(95.4% 0.038 75.164);
+  --color-indigo-200: oklch(90.1% 0.076 70.697);
+  --color-indigo-300: oklch(83.7% 0.128 66.29);
+  --color-indigo-400: oklch(75% 0.183 55.934);
+  --color-indigo-500: oklch(70.5% 0.213 47.604);
+  --color-indigo-600: oklch(55.3% 0.195 38.402);
+  --color-indigo-700: oklch(47% 0.157 37.304);
+  --color-indigo-800: oklch(47% 0.157 37.304);
+  --color-indigo-900: oklch(40.8% 0.123 38.172);
+  --color-indigo-950: oklch(26.6% 0.079 36.259);
 }
 
 html {
@@ -89,14 +89,15 @@ html {
 
 :root {
   --radius: 0.75rem;
-  /* Design system « code sombre + vert exécution » (ui-ux-pro-max), variante claire */
+  /* Couleurs de la marque Pepito Junior : bleu nuit + orange du logo (#E87F2C).
+     En clair, orange assombri pour garder 5:1 de contraste sur blanc. */
   --background: #f8fafc;
   --foreground: #0f172a;
   --card: #ffffff;
   --card-foreground: #0f172a;
   --popover: #ffffff;
   --popover-foreground: #0f172a;
-  --primary: #15803d;
+  --primary: #ad4f0e;
   --primary-foreground: #ffffff;
   --secondary: #f1f5f9;
   --secondary-foreground: #0f172a;
@@ -107,7 +108,7 @@ html {
   --destructive: #dc2626;
   --border: #e2e8f0;
   --input: #e2e8f0;
-  --ring: #15803d;
+  --ring: #ad4f0e;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -130,7 +131,7 @@ html {
   --card-foreground: #f8fafc;
   --popover: #1b2336;
   --popover-foreground: #f8fafc;
-  --primary: #22c55e;
+  --primary: #e87f2c;
   --primary-foreground: #0f172a;
   --secondary: #334155;
   --secondary-foreground: #f8fafc;
@@ -141,7 +142,7 @@ html {
   --destructive: #f87171;
   --border: #334155;
   --input: #334155;
-  --ring: #22c55e;
+  --ring: #e87f2c;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -204,8 +205,8 @@ html {
   body {
     @apply bg-background text-foreground;
   }
-  /* Texte sélectionné en vert au lieu du bleu par défaut */
+  /* Texte sélectionné aux couleurs de la marque */
   ::selection {
-    @apply bg-emerald-500 text-white;
+    @apply bg-primary text-primary-foreground;
   }
 }
